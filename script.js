@@ -2,6 +2,68 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageInput = document.getElementById('message-input');
     const sendBtn = document.getElementById('send-btn');
     const chatMessages = document.getElementById('chat-messages');
+    const chatHistory = document.querySelector('.chat-history');
+    const newChatBtn = document.querySelector('.new-chat-btn');
+
+    let conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+    let currentConversationId = null;
+
+    function saveConversations() {
+        localStorage.setItem('conversations', JSON.stringify(conversations));
+    }
+
+    function renderChatHistory() {
+        chatHistory.innerHTML = '';
+        conversations.forEach(conv => {
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            if (conv.id === currentConversationId) {
+                item.classList.add('active');
+            }
+            item.textContent = conv.title || 'New Chat';
+            item.addEventListener('click', () => loadConversation(conv.id));
+            chatHistory.appendChild(item);
+        });
+    }
+
+    function loadConversation(id) {
+        currentConversationId = id;
+        renderChatHistory(); // Update active class
+        chatMessages.innerHTML = '';
+
+        const conv = conversations.find(c => c.id === id);
+        if (conv && conv.messages) {
+            conv.messages.forEach(msg => {
+                const msgEl = createMessageElement(msg.text, msg.isUser);
+                chatMessages.appendChild(msgEl);
+            });
+        }
+        scrollToBottom();
+
+        // On mobile, close sidebar after selecting
+        if (window.innerWidth <= 768 && sidebar) {
+            sidebar.classList.remove('open');
+        }
+    }
+
+    if (newChatBtn) {
+        newChatBtn.addEventListener('click', () => {
+            currentConversationId = null;
+            chatMessages.innerHTML = '';
+            renderChatHistory(); // Clear active class
+
+            // Add initial greeting for new chat
+            setTimeout(() => {
+                const greeting = createMessageElement("Hello! How can I help you today?", false);
+                chatMessages.appendChild(greeting);
+            }, 300);
+
+            // On mobile, close sidebar
+            if (window.innerWidth <= 768 && sidebar) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
 
     // Auto-resize textarea
     messageInput.addEventListener('input', function() {
@@ -114,6 +176,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = messageInput.value.trim();
         if (!text) return;
 
+        // Create new conversation if none is active
+        if (!currentConversationId) {
+            currentConversationId = Date.now().toString();
+            const newConv = {
+                id: currentConversationId,
+                title: text.length > 30 ? text.substring(0, 30) + '...' : text,
+                messages: []
+            };
+            conversations.unshift(newConv);
+            renderChatHistory();
+        }
+
+        const currentConv = conversations.find(c => c.id === currentConversationId);
+        if (currentConv) {
+            currentConv.messages.push({ text, isUser: true });
+            saveConversations();
+        }
+
         // Reset input
         messageInput.value = '';
         messageInput.style.height = 'auto';
@@ -137,20 +217,40 @@ document.addEventListener('DOMContentLoaded', () => {
         // Simulate network request
         const botResponse = await generateResponse(text);
 
-        // Remove loading and add real response
-        const loadingEl = document.getElementById(loadingId);
-        if (loadingEl) {
-            loadingEl.remove();
+        if (currentConv) {
+            currentConv.messages.push({ text: botResponse, isUser: false });
+            saveConversations();
         }
 
-        const botMessageEl = createMessageElement(botResponse, false);
-        chatMessages.appendChild(botMessageEl);
-        scrollToBottom();
+        // Only update UI if we are still on the same conversation
+        if (currentConv && currentConv.id === currentConversationId) {
+            // Remove loading and add real response
+            const loadingEl = document.getElementById(loadingId);
+            if (loadingEl) {
+                loadingEl.remove();
+            }
+
+            const botMessageEl = createMessageElement(botResponse, false);
+            chatMessages.appendChild(botMessageEl);
+            scrollToBottom();
+        } else {
+             // If we switched conversations, remove the loading element from the old DOM context if it's there
+             const loadingEl = document.getElementById(loadingId);
+             if (loadingEl) {
+                 loadingEl.remove();
+             }
+        }
     }
 
-    // Initial greeting
-    setTimeout(() => {
-        const greeting = createMessageElement("Hello! How can I help you today?", false);
-        chatMessages.appendChild(greeting);
-    }, 500);
+    // Load initial chat history or greeting
+    if (conversations.length > 0) {
+        currentConversationId = conversations[0].id;
+        renderChatHistory();
+        loadConversation(currentConversationId);
+    } else {
+        setTimeout(() => {
+            const greeting = createMessageElement("Hello! How can I help you today?", false);
+            chatMessages.appendChild(greeting);
+        }, 500);
+    }
 });
