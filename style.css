@@ -71,6 +71,27 @@ body {
     overflow-y: auto;
 }
 
+.history-item {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover {
+    background-color: var(--btn-hover);
+}
+
+.history-item.active {
+    background-color: var(--input-bg);
+}
+
 /* Main Chat Area */
 .chat-area {
     flex-grow: 1;
