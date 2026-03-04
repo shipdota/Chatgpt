@@ -279,3 +279,61 @@ textarea::placeholder {
         padding: 1rem;
     }
 }
+
+/* Chat History Items */
+.chat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    transition: background-color 0.2s;
+    font-size: 0.875rem;
+}
+
+.chat-item:hover {
+    background-color: var(--btn-hover);
+}
+
+.chat-item.active {
+    background-color: var(--btn-hover);
+}
+
+.chat-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+    margin-right: 0.5rem;
+}
+
+.delete-chat-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: none; /* Hide by default */
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: color 0.2s;
+}
+
+.delete-chat-btn:hover {
+    color: #ef4444; /* Red color on hover */
+}
+
+/* Show delete button on hover or if touch device */
+.chat-item:hover .delete-chat-btn {
+    display: flex;
+}
+
+@media (hover: none) {
+    .delete-chat-btn {
+        display: flex; /* Always show on touch devices */
+    }
+}

@@ -2,6 +2,125 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageInput = document.getElementById('message-input');
     const sendBtn = document.getElementById('send-btn');
     const chatMessages = document.getElementById('chat-messages');
+    const chatHistoryContainer = document.querySelector('.chat-history');
+    const newChatBtn = document.querySelector('.new-chat-btn');
+
+    let chatHistory = [];
+    let currentChatId = null;
+
+    // Load from localStorage
+    function loadChatHistory() {
+        const saved = localStorage.getItem('chatHistory');
+        if (saved) {
+            try {
+                chatHistory = JSON.parse(saved);
+            } catch (e) {
+                chatHistory = [];
+            }
+        }
+    }
+
+    // Save to localStorage
+    function saveChatHistory() {
+        localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+    }
+
+    // Generate unique ID
+    function generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // Initialize application
+    function init() {
+        loadChatHistory();
+        if (chatHistory.length > 0) {
+            currentChatId = chatHistory[0].id;
+        } else {
+            currentChatId = generateId();
+            chatHistory.push({ id: currentChatId, title: "New Chat", messages: [] });
+            saveChatHistory();
+        }
+        renderSidebar();
+        renderCurrentChat();
+    }
+
+    // Render sidebar chats
+    function renderSidebar() {
+        chatHistoryContainer.innerHTML = '';
+        chatHistory.forEach(chat => {
+            const chatItem = document.createElement('div');
+            chatItem.classList.add('chat-item');
+            if (chat.id === currentChatId) {
+                chatItem.classList.add('active');
+            }
+
+            const titleSpan = document.createElement('span');
+            titleSpan.classList.add('chat-title');
+            titleSpan.textContent = chat.title || "New Chat";
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.classList.add('delete-chat-btn');
+            deleteBtn.innerHTML = '<svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="icon" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>';
+
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteChat(chat.id);
+            });
+
+            chatItem.addEventListener('click', () => {
+                switchChat(chat.id);
+            });
+
+            chatItem.appendChild(titleSpan);
+            chatItem.appendChild(deleteBtn);
+            chatHistoryContainer.appendChild(chatItem);
+        });
+    }
+
+    function switchChat(id) {
+        if (currentChatId === id) return;
+        currentChatId = id;
+        renderSidebar();
+        renderCurrentChat();
+    }
+
+    function deleteChat(id) {
+        chatHistory = chatHistory.filter(c => c.id !== id);
+        if (chatHistory.length === 0) {
+            currentChatId = generateId();
+            chatHistory.push({ id: currentChatId, title: "New Chat", messages: [] });
+        } else if (currentChatId === id) {
+            currentChatId = chatHistory[0].id;
+        }
+        saveChatHistory();
+        renderSidebar();
+        renderCurrentChat();
+    }
+
+    function createNewChat() {
+        currentChatId = generateId();
+        chatHistory.unshift({ id: currentChatId, title: "New Chat", messages: [] });
+        saveChatHistory();
+        renderSidebar();
+        renderCurrentChat();
+    }
+
+    newChatBtn.addEventListener('click', createNewChat);
+
+    function renderCurrentChat() {
+        chatMessages.innerHTML = '';
+        const currentChat = chatHistory.find(c => c.id === currentChatId);
+        if (currentChat && currentChat.messages.length > 0) {
+            currentChat.messages.forEach(msg => {
+                const msgEl = createMessageElement(msg.text, msg.isUser);
+                chatMessages.appendChild(msgEl);
+            });
+        } else {
+            const greeting = createMessageElement("Hello! How can I help you today?", false);
+            chatMessages.appendChild(greeting);
+        }
+        scrollToBottom();
+    }
 
     // Auto-resize textarea
     messageInput.addEventListener('input', function() {
@@ -121,7 +240,19 @@ document.addEventListener('DOMContentLoaded', () => {
         sendBtn.style.color = 'var(--text-secondary)';
         sendBtn.style.backgroundColor = 'transparent';
 
-        // Add user message
+        const currentChat = chatHistory.find(c => c.id === currentChatId);
+
+        // If it's the first message, rename the chat
+        if (currentChat.messages.length === 0) {
+            const words = text.split(' ').slice(0, 4).join(' ');
+            currentChat.title = words + (text.split(' ').length > 4 ? '...' : '');
+            renderSidebar();
+        }
+
+        // Add user message to state and DOM
+        currentChat.messages.push({ text, isUser: true });
+        saveChatHistory();
+
         const userMessageEl = createMessageElement(text, true);
         chatMessages.appendChild(userMessageEl);
         scrollToBottom();
@@ -143,14 +274,14 @@ document.addEventListener('DOMContentLoaded', () => {
             loadingEl.remove();
         }
 
+        currentChat.messages.push({ text: botResponse, isUser: false });
+        saveChatHistory();
+
         const botMessageEl = createMessageElement(botResponse, false);
         chatMessages.appendChild(botMessageEl);
         scrollToBottom();
     }
 
-    // Initial greeting
-    setTimeout(() => {
-        const greeting = createMessageElement("Hello! How can I help you today?", false);
-        chatMessages.appendChild(greeting);
-    }, 500);
+    // Initialize application
+    init();
 });
