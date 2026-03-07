@@ -1,0 +1,3 @@
+## 2024-05-24 - Dynamic ARIA State for Icon-Only Toggles
+**Learning:** Adding static `aria-label`s to stateful icon-only toggles (like mobile hamburger menus) is insufficient for screen reader users. The label must dynamically update to reflect the current state (e.g., "Open sidebar" vs "Close sidebar") and `aria-expanded` must be properly managed. If a toggle is automatically closed (e.g., clicking outside on mobile), the ARIA states must be manually reset.
+**Action:** When adding ARIA labels to toggles in vanilla JS, always hook into the toggle state logic to dynamically update both the label/title and the `aria-expanded` attributes. Also ensure state resets are covered in outside-click handlers.

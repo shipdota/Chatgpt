@@ -23,7 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
+            const isOpen = sidebar.classList.toggle('open');
+            sidebarToggle.setAttribute('aria-expanded', isOpen);
+            sidebarToggle.setAttribute('aria-label', isOpen ? 'Close sidebar' : 'Open sidebar');
+            sidebarToggle.setAttribute('title', isOpen ? 'Close sidebar' : 'Open sidebar');
         });
     }
 
@@ -35,6 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target !== sidebarToggle &&
             !sidebarToggle.contains(e.target)) {
             sidebar.classList.remove('open');
+            if (sidebarToggle) {
+                sidebarToggle.setAttribute('aria-expanded', 'false');
+                sidebarToggle.setAttribute('aria-label', 'Open sidebar');
+                sidebarToggle.setAttribute('title', 'Open sidebar');
+            }
         }
     });
 
