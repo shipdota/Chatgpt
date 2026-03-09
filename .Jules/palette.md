@@ -1,0 +1,3 @@
+## 2024-05-18 - Icon-Only Buttons Require Explicit Labels
+**Learning:** Icon-only controls (like the sidebar toggle and send message button in this app) lack visible text, making them completely inaccessible to screen reader users if missing `aria-label` or `title` attributes. Furthermore, the inline `<svg>` elements inside them are read aloud confusingly unless explicitly hidden with `aria-hidden="true"`.
+**Action:** When adding or reviewing interactive controls (buttons, inputs) in this repository, always ensure there is a clear, explicitly associated label (like `aria-label` or `<label>`), and that decorative components like icons have `aria-hidden="true"`.
