@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
+            const isOpen = sidebar.classList.toggle('open');
+            sidebarToggle.setAttribute('aria-expanded', isOpen);
         });
     }
 
@@ -35,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target !== sidebarToggle &&
             !sidebarToggle.contains(e.target)) {
             sidebar.classList.remove('open');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
         }
     });
 
