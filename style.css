@@ -32,6 +32,11 @@ body {
 }
 
 /* Sidebar */
+button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
 .sidebar {
     width: 260px;
     background-color: var(--bg-sidebar);
@@ -184,6 +189,11 @@ body {
     display: flex;
     align-items: flex-end;
     box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    transition: border-color 0.2s;
+}
+
+.chat-input-box:focus-within {
+    border-color: var(--text-secondary);
 }
 
 textarea {
