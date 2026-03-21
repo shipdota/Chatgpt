@@ -1,0 +1,3 @@
+## 2024-05-18 - Adding ARIA and native states for icon-only inputs
+**Learning:** Found that custom chat inputs often skip standard HTML disabled attributes and ARIA labels for icon-only buttons, reducing accessibility for screen reader and keyboard navigation users.
+**Action:** When working on chat UI components, always ensure that icon-only buttons (like send or sidebar toggles) have descriptive `aria-label` attributes and that SVG icons inside them use `aria-hidden="true"`. Also, utilize the native `disabled` attribute over just CSS classes to ensure accurate state announcements and keyboard preventions.
