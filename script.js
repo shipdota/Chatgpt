@@ -8,10 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
         this.style.height = 'auto';
         this.style.height = (this.scrollHeight) + 'px';
         if (this.value.trim().length > 0) {
+            sendBtn.disabled = false;
             sendBtn.classList.add('active');
             sendBtn.style.color = '#fff';
             sendBtn.style.backgroundColor = '#10a37f';
         } else {
+            sendBtn.disabled = true;
             sendBtn.classList.remove('active');
             sendBtn.style.color = 'var(--text-secondary)';
             sendBtn.style.backgroundColor = 'transparent';
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', () => {
             sidebar.classList.toggle('open');
+            sidebarToggle.setAttribute('aria-expanded', sidebar.classList.contains('open'));
         });
     }
 
@@ -35,6 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target !== sidebarToggle &&
             !sidebarToggle.contains(e.target)) {
             sidebar.classList.remove('open');
+            if (sidebarToggle) {
+                sidebarToggle.setAttribute('aria-expanded', 'false');
+            }
         }
     });
 
@@ -117,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset input
         messageInput.value = '';
         messageInput.style.height = 'auto';
+        sendBtn.disabled = true;
         sendBtn.classList.remove('active');
         sendBtn.style.color = 'var(--text-secondary)';
         sendBtn.style.backgroundColor = 'transparent';

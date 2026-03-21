@@ -228,6 +228,11 @@ textarea::placeholder {
     background-color: rgba(16, 163, 127, 0.1);
 }
 
+.send-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
 .disclaimer {
     text-align: center;
     color: var(--text-secondary);
