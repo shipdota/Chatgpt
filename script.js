@@ -11,10 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
             sendBtn.classList.add('active');
             sendBtn.style.color = '#fff';
             sendBtn.style.backgroundColor = '#10a37f';
+            sendBtn.disabled = false;
         } else {
             sendBtn.classList.remove('active');
             sendBtn.style.color = 'var(--text-secondary)';
             sendBtn.style.backgroundColor = 'transparent';
+            sendBtn.disabled = true;
         }
     });
 
@@ -120,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sendBtn.classList.remove('active');
         sendBtn.style.color = 'var(--text-secondary)';
         sendBtn.style.backgroundColor = 'transparent';
+        sendBtn.disabled = true;
 
         // Add user message
         const userMessageEl = createMessageElement(text, true);
