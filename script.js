@@ -48,6 +48,84 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sendBtn.addEventListener('click', sendMessage);
 
+    // UX Quiz Logic
+    const quizQuestions = [
+        {
+            question: "1. What does ARIA stand for?",
+            answer: "Accessible Rich Internet Applications"
+        },
+        {
+            question: "2. Which CSS property is used to hide an element from both the screen and screen readers?",
+            answer: "display: none"
+        },
+        {
+            question: "3. What is the recommended minimum touch target size for mobile devices (in pixels)?",
+            answer: "44"
+        }
+    ];
+
+    let quizState = {
+        active: false,
+        currentQuestion: 0,
+        score: 0
+    };
+
+    function startQuiz() {
+        // Clear chat and reset state
+        chatMessages.innerHTML = '';
+        quizState.active = true;
+        quizState.currentQuestion = 0;
+        quizState.score = 0;
+
+        const welcomeMsg = createMessageElement("Welcome to the UX Quiz! 🎨\n\nI'll ask you 3 questions. Good luck!", false);
+        chatMessages.appendChild(welcomeMsg);
+
+        messageInput.disabled = true;
+        setTimeout(() => {
+            const firstQuestion = createMessageElement(quizQuestions[0].question, false);
+            chatMessages.appendChild(firstQuestion);
+            scrollToBottom();
+            messageInput.disabled = false;
+            messageInput.focus();
+        }, 800);
+    }
+
+    function handleQuizAnswer(answer) {
+        if (quizState.currentQuestion >= quizQuestions.length) return;
+
+        const currentQ = quizQuestions[quizState.currentQuestion];
+        const isCorrect = answer.toLowerCase().includes(currentQ.answer.toLowerCase());
+
+        if (isCorrect) {
+            quizState.score++;
+            const feedback = createMessageElement("Correct! ✅", false);
+            chatMessages.appendChild(feedback);
+        } else {
+            const feedback = createMessageElement(`Not quite. The correct answer was: ${currentQ.answer} ❌`, false);
+            chatMessages.appendChild(feedback);
+        }
+
+        quizState.currentQuestion++;
+        messageInput.disabled = true;
+
+        setTimeout(() => {
+            if (quizState.currentQuestion < quizQuestions.length) {
+                const nextQuestion = createMessageElement(quizQuestions[quizState.currentQuestion].question, false);
+                chatMessages.appendChild(nextQuestion);
+                scrollToBottom();
+                messageInput.disabled = false;
+                messageInput.focus();
+            } else {
+                const finalMsg = createMessageElement(`Quiz finished! Your score: ${quizState.score}/${quizQuestions.length} 🏆`, false);
+                chatMessages.appendChild(finalMsg);
+                quizState.active = false;
+                messageInput.disabled = false;
+                messageInput.focus();
+                scrollToBottom();
+            }
+        }, 800);
+    }
+
     function createMessageElement(text, isUser) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message');
@@ -126,6 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(userMessageEl);
         scrollToBottom();
 
+        if (quizState.active) {
+            handleQuizAnswer(text);
+            return;
+        }
+
         // Add loading indicator (optional enhancement)
         const loadingId = 'loading-' + Date.now();
         const botLoadingEl = createMessageElement("...", false);
@@ -147,6 +230,13 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(botMessageEl);
         scrollToBottom();
     }
+
+    // Quiz button listener
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('#ux-quiz-btn')) {
+            startQuiz();
+        }
+    });
 
     // Initial greeting
     setTimeout(() => {
