@@ -1,0 +1,3 @@
+## 2024-05-24 - Polite ARIA live regions for Chat Interfaces
+**Learning:** Using `aria-live="polite"` on a chat message container (`#chat-messages`) is a reusable and critical pattern for this application to ensure screen readers reliably announce asynchronous incoming messages without interrupting the user.
+**Action:** Always apply `aria-live="polite"` to dynamically updated chat logs or message containers to improve screen reader experience.
