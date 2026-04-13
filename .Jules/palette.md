@@ -1,0 +1,3 @@
+## 2024-05-15 - Accessible Chat Interface Pattern
+**Learning:** For dynamic chat applications, it's essential to add `aria-live="polite"` to the message container to announce incoming asynchronous messages reliably to screen readers. Additionally, decorative inner elements like `<svg>` inside interactive buttons must be explicitly hidden (`aria-hidden="true"`) and the buttons themselves given `aria-label`s.
+**Action:** Always apply `aria-live` to dynamically updated chat regions and ensure icon-only buttons have descriptive labels.
