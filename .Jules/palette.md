@@ -1,0 +1,3 @@
+## 2024-05-18 - Essential Screen Reader Patterns for Chat UIs
+**Learning:** In highly dynamic, interactive interfaces like a chat clone, native screen reader support is insufficient. We must combine `aria-live="polite"` on the active message container to announce asynchronous text updates with `aria-hidden="true"` on decorative inline elements (like inline SVG icons inside buttons) to prevent verbose, confusing output. Simply relying on `<button>` elements is not enough when they lack textual content.
+**Action:** Always add `aria-live="polite"` to dynamically updated message containers in chat apps, and hide decorative inline SVGs inside interactive elements using `aria-hidden="true"` while providing a textual `aria-label` for the parent element.
