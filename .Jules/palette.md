@@ -1,0 +1,3 @@
+## 2024-04-29 - A11y enhancements for chat interfaces
+**Learning:** It's important to use `aria-live="polite"` for asynchronous chat UI messages so that screen readers correctly announce dynamic content changes (like incoming messages) without interrupting the user. Additionally, always explicitly hide decorative SVGs inside interactive elements like buttons using `aria-hidden="true"` to prevent redundant screen reader announcements.
+**Action:** Always implement `aria-live` on chat message containers and `aria-hidden="true"` on inner SVGs within icon-only buttons as a standard practice for interactive UI components.
