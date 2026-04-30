@@ -1,0 +1,3 @@
+## 2026-04-30 - Improve Chat Accessibility
+**Learning:** A reusable accessibility pattern for this application is to use `aria-live="polite"` on chat message containers (e.g., `#chat-messages`) to ensure screen readers reliably announce asynchronous incoming messages. Icon-only buttons also require explicit `aria-label` attributes and their decorative inner SVGs must be hidden with `aria-hidden="true"` for optimal screen reader support.
+**Action:** Add `aria-live="polite"` to the chat container, `aria-label`s to the toggle sidebar and send buttons, and `aria-hidden="true"` to decorative SVG icons.
