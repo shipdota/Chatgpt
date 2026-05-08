@@ -1,0 +1,3 @@
+## 2026-05-08 - Enhance screen reader accessibility for interactive elements
+**Learning:** It is crucial to use `aria-live="polite"` on dynamically updated asynchronous containers (like chat logs) so screen readers can reliably announce incoming updates. Additionally, icon-only interactive elements without descriptive labels are inaccessible to screen readers.
+**Action:** Always add explicit `aria-label`s to icon-only interactive buttons, apply `aria-hidden="true"` to their internal decorative `<svg>`s to prevent redundant screen reader announcements, ensure `aria-label`s on form inputs, and use `aria-live` on dynamically updating content sections.
