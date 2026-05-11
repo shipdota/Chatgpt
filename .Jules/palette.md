@@ -1,0 +1,3 @@
+## 2026-05-11 - Reusable accessibility pattern for chat interfaces
+**Learning:** For a chat interface, setting `aria-live="polite"` on the message container (e.g., `#chat-messages`) ensures screen readers announce asynchronous incoming messages natively. Also, decorative inner elements like `<svg>` icons inside interactive elements must be explicitly hidden with `aria-hidden="true"` to prevent screen reader clutter.
+**Action:** Always add `aria-live="polite"` to dynamically updating chat containers, explicitly apply `aria-hidden="true"` to all decorative inner SVGs, and provide `aria-label` for any inputs lacking linked `<label>` elements or icon-only buttons.
