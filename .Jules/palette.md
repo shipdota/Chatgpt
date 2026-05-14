@@ -1,0 +1,3 @@
+## 2024-05-18 - Screen Reader Compatibility in Chat Interfaces
+**Learning:** For dynamic chat applications, it's crucial to explicitly manage screen reader announcements. Interactive components and asynchronous message additions can be overlooked. The combination of `aria-live="polite"` on message containers and explicit `aria-label` attributes on icon-only buttons (while hiding decorative SVGs with `aria-hidden="true"`) is a fundamental pattern for basic accessibility in this interface.
+**Action:** Always verify that dynamic content containers use `aria-live`, ensure icon-only buttons have explicit labels, and explicitly hide purely decorative inner elements like SVGs from screen readers.
