@@ -1,0 +1,3 @@
+## 2026-05-22 - Accessibility additions for ChatGPT Clone
+**Learning:** For a dynamically updating chat UI, utilizing `aria-live="polite"` on the message container ensures new messages are announced to screen readers. For icon-only interactive elements, adding `aria-hidden="true"` to SVG elements alongside an `aria-label` on their parent buttons greatly improves their context and readability for assistive technologies.
+**Action:** Consistently apply `aria-hidden="true"` on SVGs that are inside labeled buttons, and use `aria-live="polite"` for asynchronous chat containers to provide non-disruptive announcements to screen reader users.
