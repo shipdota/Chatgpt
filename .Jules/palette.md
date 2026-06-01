@@ -1,0 +1,3 @@
+## 2026-06-01 - Adding ARIA live regions for chat interfaces
+**Learning:** For dynamic chat interfaces, screen readers require an `aria-live` attribute on the message container to announce incoming messages automatically. Without it, users may miss bot responses. Using `aria-live="polite"` is ideal because it waits until the screen reader finishes its current speech before announcing new content. Adding `aria-hidden="true"` to decorative inner SVGs in buttons prevents screen readers from reading raw SVG data, ensuring only the explicit `aria-label` or visible text is announced.
+**Action:** Always add `aria-live="polite"` to dynamic message containers and `aria-hidden="true"` to decorative `<svg>` elements inside interactive elements.
