@@ -1,0 +1,3 @@
+## 2024-06-13 - Vanilla JS Chat Accessibility Patterns
+**Learning:** The vanilla JS chat UI lacked essential screen reader support. Dynamic chat containers must have `aria-live="polite"` to announce new messages reliably. Additionally, icon-only functional buttons (like send and sidebar toggles) frequently omit `aria-label`, leaving them inaccessible to screen reader users. Decorative inner elements like `<svg>` within these buttons should explicitly be hidden with `aria-hidden="true"`.
+**Action:** When working on vanilla or custom UI implementations, systematically check for `aria-live` on dynamically updating content zones and explicitly label all icon-only interactive elements while hiding their decorative SVGs.
