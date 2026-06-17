@@ -1,0 +1,3 @@
+## 2026-06-17 - Accessible Icon Buttons and Live Chat Regions
+**Learning:** The initial chat UI used icon-only buttons for toggling the sidebar and sending messages without accessible names, and dynamic chat responses were appended to a standard div, leaving screen reader users without context or updates.
+**Action:** Always add `aria-label` to icon-only buttons and `aria-hidden="true"` to the internal SVG to prevent redundant/confusing announcements. For dynamic chat interfaces, ensure the message container uses `aria-live="polite"` so new incoming messages are naturally announced to assistive technologies.
