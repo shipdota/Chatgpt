@@ -1,0 +1,3 @@
+## 2026-06-20 - Adding Accessible Names to Icon-Only Buttons
+**Learning:** When using buttons that only contain an SVG icon (like standard ChatGPT UI actions such as sidebar toggle or send message), they are inherently inaccessible to screen readers because they lack accessible names. Additionally, raw SVGs inside interactive elements can cause screen readers to announce confusing or redundant geometric information.
+**Action:** Always add an explicit `aria-label` to the `<button>` element to describe its function (e.g., "Toggle sidebar", "Send message") and add `aria-hidden="true"` to the decorative inner `<svg>` element to hide it from assistive technologies. This pattern should be consistently applied to all icon-only interactive components.
