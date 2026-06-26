@@ -1,0 +1,3 @@
+## 2026-06-26 - Accessible Chat UI
+**Learning:** The chat UI pattern relies on dynamic content generation. Without `aria-live="polite"`, incoming messages are visually obvious but completely invisible to screen readers, leaving users with disabilities confused about application state. Additionally, missing `aria-label`s on icon-only interactive components (like sidebar toggles and send buttons) prevents effective navigation.
+**Action:** Always add `aria-live="polite"` to chat message containers and ensure all icon-only buttons have explicit `aria-label` attributes while their inner SVGs have `aria-hidden="true"`.
