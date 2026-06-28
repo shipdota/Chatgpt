@@ -1,0 +1,3 @@
+## 2024-10-31 - Core Chat Interface Accessibility
+**Learning:** Custom UI components mimicking standard inputs (like auto-resizing textareas and icon buttons) often lose their implicit accessible names and roles. Adding explicit `aria-label` attributes and hiding decorative inner elements with `aria-hidden="true"` is critical for screen reader compatibility. Using `aria-live="polite"` on chat containers is a simple, reusable pattern for reliably announcing asynchronous messages.
+**Action:** Always verify keyboard focus, label associations, and aria roles for interactive inputs and asynchronous status elements.
