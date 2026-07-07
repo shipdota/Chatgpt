@@ -1,0 +1,3 @@
+## 2026-07-07 - Enhanced Screen Reader Support for Vanilla Chat UI
+**Learning:** In a vanilla JS chat application, dynamic message additions (like `#chat-messages`) require `aria-live="polite"` for screen readers to announce new messages reliably. Additionally, icon-only interactive elements (like the sidebar toggle and send button) need explicit `aria-label`s, and their decorative inner `<svg>` elements should be hidden with `aria-hidden="true"` to prevent redundant or confusing screen reader announcements.
+**Action:** Always verify that interactive elements using only icons have `aria-label`s and that their inner SVG elements have `aria-hidden="true"`. Also apply `aria-live="polite"` to dynamically updating text containers.
